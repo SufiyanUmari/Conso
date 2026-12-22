@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahmania English School — Live Mark Sheet</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1a4d2e;
+      --primary-light: #e8f3ec;
+      --accent: #d97706;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 72px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .brand small { font-size: 11px; opacity: 0.85; display: block; }
+    .top-actions { display: flex; gap: 6px; }
+    button {
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 7px 11px;
+      transition: opacity 0.15s;
+    }
+    button:active { opacity: 0.8; }
+    .btn-light { background: rgba(255,255,255,0.18); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .status-bar {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="text"], input[type="url"], select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    .student-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .student-header h2 { font-size: 18px; color: var(--primary); }
+    .student-header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin: 12px 0 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 7px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    th { background: #f9fafb; font-weight: 600; color: #374151; }
+    td.left, th.left { text-align: left; }
+    tr.clickable:hover { background: var(--primary-light); cursor: pointer; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 50;
+    }
+    .nav-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 4px;
+      border-radius: 8px;
+    }
+    .nav-btn.active { background: var(--primary-light); color: var(--primary); }
+    .hidden { display: none !important; }
+    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .sum-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .pill {
+      background: #f3f4f6;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .bottom-nav, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .print-school { display: block !important; text-align: center; margin-bottom: 10px; }
+    }
+    .print-school { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="schoolTitle">Rahmania English School</h1>
+      <small>Live Marks & Attendance Viewer (2026–27)</small>
+    </div>
+    <div class="top-actions">
+      <button class="btn-accent" onclick="syncAll()">↻ Sync</button>
+      <button class="btn-light" onclick="window.print()">Print</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-bar no-print">
+      <span id="statusBadge" class="badge warn">Demo Mode — CSV links add karein</span>
+      <span id="lastSynced">Last updated: —</span>
+    </div>
+
+    <!-- TAB 1: REPORT CARD -->
+    <section id="tab-card">
+      <div class="card no-print">
+        <div class="controls">
+          <select id="studentSelect" onchange="renderSelectedStudent()"></select>
+          <button class="btn-outline" onclick="stepStudent(-1)">◀</button>
+          <button class="btn-outline" onclick="stepStudent(1)">▶</button>
+        </div>
+      </div>
+
+      <div class="card" id="reportCardBox">
+        <div class="print-school">
+          <h2>RAHMANIA ENGLISH SCHOOL</h2>
+          <p>Student Consolidated Report Card — 2026–2027</p>
+        </div>
+        <div id="studentDetail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CLASS LIST -->
+    <section id="tab-list" class="hidden">
+      <div class="card">
+        <input type="text" id="searchInput" placeholder="Roll No ya naam search karein..." oninput="renderClassList()" />
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll</th>
+              <th class="left">Student Name</th>
+              <th>FA-1</th>
+              <th>FA-2</th>
+              <th>SA-1</th>
+              <th>FA-3</th>
+              <th>FA-4</th>
+              <th>SA-2</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="classListBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETUP -->
+    <section id="tab-setup" class="hidden">
+      <div class="card">
+        <h3 style="color:var(--primary); font-size:15px;">Live Google Sheet CSV Setup</h3>
+        <p class="hint">
+          Google Sheet mein <b>File → Share → Publish to web</b> khol kar dono sheets ko <b>CSV</b> format mein publish karein aur links neeche paste karein. Links aapke phone mein save rahenge.
+        </p>
+
+        <label>School / Class Title</label>
+        <input type="text" id="cfgTitle" placeholder="Rahmania English School" />
+
+        <label>Input Sheet 1 — Published CSV Link</label>
+        <input type="url" id="cfgMarksUrl" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" />
+
+        <label>Attendance sheet — Published CSV Link (Optional)</label>
+        <input type="url" id="cfgAttUrl" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" />
+
+        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="saveSettings()">Save & Sync Now</button>
+          <button class="btn-outline" onclick="clearSettings()">Reset Links</button>
+        </div>
+        <p class="hint" id="setupMsg" style="margin-top:8px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav no-print">
+    <button class="nav-btn active" id="nav-card" onclick="switchTab('card')">📄 Report Card</button>
+    <button class="nav-btn" id="nav-list" onclick="switchTab('list')">📋 Class List</button>
+    <button class="nav-btn" id="nav-setup" onclick="switchTab('setup')">⚙ Links</button>
+  </nav>
+
+  <script>
+    // Column indices matching "2nd Consolidate 2026 2027 v2" (0-based)
+    const SECTIONS = [
+      { key: "FA-1", start: 5, end: 13 },
+      { key: "FA-2", start: 14, end: 22 },
+      { key: "SA-1", start: 23, end: 31 },
+      { key: "Part B (Sem 1)", start: 32, end: 38, isText: true },
+      { key: "FA-3", start: 39, end: 47 },
+      { key: "FA-4", start: 48, end: 56 },
+      { key: "SA-2", start: 57, end: 65 },
+      { key: "Part B (Sem 2)", start: 66, end: 72, isText: true }
+    ];
+    const ATT_SEM1 = { start: 5, end: 11 };
+    const ATT_SEM2 = { start: 12, end: 18 };
+
+    let state = {
+      headers: [],
+      attHeaders: [],
+      students: [],
+      attMap: {}
+    };
+
+    const LS_KEY = "res_live_marksheet_cfg_v1";
+
+    function loadConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+      } catch { return {}; }
+    }
+
+    function saveSettings() {
+      const cfg = {
+        title: document.getElementById("cfgTitle").value.trim() || "Rahmania English School",
+        marksUrl: document.getElementById("cfgMarksUrl").value.trim(),
+        attUrl: document.getElementById("cfgAttUrl").value.trim()
+      };
+      localStorage.setItem(LS_KEY, JSON.stringify(cfg));
+      document.getElementById("schoolTitle").textContent = cfg.title;
+      document.getElementById("setupMsg").textContent = "Saved! Ab live data fetch ho raha hai...";
+      syncAll();
+      switchTab("card");
+    }
+
+    function clearSettings() {
+      localStorage.removeItem(LS_KEY);
+      document.getElementById("cfgMarksUrl").value = "";
+      document.getElementById("cfgAttUrl").value = "";
+      loadDemo();
+      document.getElementById("setupMsg").textContent = "Links clear kar diye gaye. Demo mode active hai.";
+    }
+
+    function switchTab(tab) {
+      ["card", "list", "setup"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], val = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') { val += '"'; i++; }
+          else if (c === '"') { inQuotes = false; }
+          else { val += c; }
+        } else {
+          if (c === '"') { inQuotes = true; }
+          else if (c === ',') { row.push(val.trim()); val = ""; }
+          else if (c === '\r' && next === '\n') { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
+          else if (c === '\n' || c === '\r') { row.push(val.trim()); rows.push(row); row = []; val = ""; }
+          else { val += c; }
+        }
+      }
+      if (val.length || row.length) { row.push(val.trim()); rows.push(row); }
+      return rows;
+    }
+
+    function withCacheBuster(url) {
+      const sep = url.includes("?") ? "&" : "?";
+      return `${url}${sep}_t=${Date.now()}`;
+    }
+
+    function findHeaderRow(rows) {
+      for (let i = 0; i < Math.min(6, rows.length); i++) {
+        const rowStr = rows[i].join(" ").toLowerCase();
+        if (rowStr.includes("english") || rowStr.includes("math") || rowStr.includes("kannada") || rowStr.includes("urdu") || rowStr.includes("hindi")) {
+          return i;
+        }
+      }
+      return Math.min(1, rows.length - 1);
+    }
+
+    function numSum(row, start, end) {
+      let sum = 0, hasNum = false;
+      for (let i = start; i <= end; i++) {
+        const v = parseFloat(row[i]);
+        if (!isNaN(v)) { sum += v; hasNum = true; }
+      }
+      return hasNum ? Math.round(sum * 100) / 100 : "";
+    }
+
+    function keyNorm(roll, name) {
+      return `${(roll || "").toString().trim().toLowerCase()}|${(name || "").toString().trim().toLowerCase()}`;
+    }
+
+    async function syncAll() {
+      const cfg = loadConfig();
+      const badge = document.getElementById("statusBadge");
+      if (!cfg.marksUrl) {
+        loadDemo();
+        return;
+      }
+      badge.textContent = "Syncing...";
+      badge.className = "badge warn";
+
+      try {
+        const marksRes = await fetch(withCacheBuster(cfg.marksUrl));
+        if (!marksRes.ok) throw new Error("Marks CSV fetch failed");
+        const marksRows = parseCSV(await marksRes.text());
+
+        const hIdx = findHeaderRow(marksRows);
+        state.headers = marksRows[hIdx] || [];
+        state.students = [];
+
+        for (let r = hIdx + 1; r < marksRows.length; r++) {
+          const row = marksRows[r];
+          const roll = (row[1] || "").trim();
+          const name = (row[2] || "").trim();
+          if (!name || name.toLowerCase() === "names") continue;
+          state.students.push({ roll, name, row });
+        }
+
+        state.attMap = {};
+        state.attHeaders = [];
+        if (cfg.attUrl) {
+          const attRes = await fetch(withCacheBuster(cfg.attUrl));
+          if (attRes.ok) {
+            const attRows = parseCSV(await attRes.text());
+            const ahIdx = Math.min(1, attRows.length - 1);
+            state.attHeaders = attRows[ahIdx] || [];
+            for (let r = ahIdx + 1; r < attRows.length; r++) {
+              const row = attRows[r];
+              const roll = (row[1] || "").trim();
+              const name = (row[2] || "").trim();
+              if (name) {
+                state.attMap[keyNorm(roll, name)] = row;
+                if (!state.attMap["roll:" + roll.toLowerCase()]) {
+                  state.attMap["roll:" + roll.toLowerCase()] = row;
+                }
+              }
+            }
+          }
+        }
+
+        badge.textContent = `Live Connected • ${state.students.length} students`;
+        badge.className = "badge";
+        document.getElementById("lastSynced").textContent =
+          "Updated: " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+        populateSelect();
+        renderSelectedStudent();
+        renderClassList();
+      } catch (err) {
+        badge.textContent = "Sync Error — CSV link check karein";
+        badge.className = "badge warn";
+        console.error(err);
+      }
+    }
+
+    function loadDemo() {
+      state.headers = [];
+      for (let i = 0; i < 73; i++) state.headers.push("");
+      const subjs = ["Eng", "Kan", "Hin", "Math", "EVS", "Comp", "Urdu", "GK", "Art"];
+      SECTIONS.forEach(s => {
+        for (let c = s.start; c <= s.end; c++) {
+          state.headers[c] = s.isText ? `Item ${c - s.start + 1}` : (subjs[c - s.start] || `Sub ${c - s.start + 1}`);
+        }
+      });
+      state.attHeaders = ["", "Roll", "Name", "", "", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "Total", "%", "Rem"];
+      const r1 = new Array(73).fill("");
+      r1[1] = "1"; r1[2] = "Sample Student (Demo)";
+      [5,6,7,8,9,10,11].forEach((c, i) => r1[c] = 18 + (i % 3));
+      [23,24,25,26,27,28,29].forEach((c, i) => r1[c] = 44 + (i % 6));
+      r1[32] = "A"; r1[33] = "A+";
+      state.students = [{ roll: "1", name: "Sample Student (Demo)", row: r1 }];
+      const att1 = new Array(19).fill("");
+      att1[5] = "20"; att1[6] = "22"; att1[7] = "19"; att1[8] = "21";
+      state.attMap = { [keyNorm("1", "Sample Student (Demo)")]: att1 };
+
+      document.getElementById("statusBadge").textContent = "Demo Mode — CSV links add karein";
+      document.getElementById("statusBadge").className = "badge warn";
+      populateSelect();
+      renderSelectedStudent();
+      renderClassList();
+    }
+
+    function populateSelect() {
+      const sel = document.getElementById("studentSelect");
+      const prev = sel.value;
+      sel.innerHTML = state.students.map((s, idx) =>
+        `<option value="${idx}">${s.roll ? s.roll + ". " : ""}${s.name}</option>`
+      ).join("");
+      if (prev && state.students[prev]) sel.value = prev;
+    }
+
+    function stepStudent(delta) {
+      const sel = document.getElementById("studentSelect");
+      const next = Math.max(0, Math.min(state.students.length - 1, Number(sel.value) + delta));
+      sel.value = next;
+      renderSelectedStudent();
+    }
+
+    function renderSelectedStudent() {
+      const idx = Number(document.getElementById("studentSelect").value) || 0;
+      const s = state.students[idx];
+      const box = document.getElementById("studentDetail");
+      if (!s) { box.innerHTML = "<p>Koi student data nahi mila.</p>"; return; }
+
+      let grandTotal = 0;
+      let sectionsHtml = "";
+      SECTIONS.forEach(sec => {
+        const cols = [];
+        for (let c = sec.start; c <= sec.end; c++) {
+          const val = (s.row[c] ?? "").toString().trim();
+          const label = (state.headers[c] || `C${c + 1}`).toString().trim();
+          if (val !== "" || label !== "") cols.push({ label, val });
+        }
+        const total = sec.isText ? "" : numSum(s.row, sec.start, sec.end);
+        if (!sec.isText && typeof total === "number") grandTotal += total;
+        const anyVal = cols.some(x => x.val !== "");
+        if (!anyVal && sec.isText) return;
+
+        sectionsHtml += `
+          <div class="section-title">
+            <span>${sec.key}</span>
+            <span>${total !== "" ? "Total: " + total : ""}</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>${cols.map(x => `<th>${x.label}</th>`).join("")}</tr></thead>
+              <tbody><tr>${cols.map(x => `<td>${x.val || "—"}</td>`).join("")}</tr></tbody>
+            </table>
+          </div>
+        `;
+      });
+
+      const attRow = state.attMap[keyNorm(s.roll, s.name)] || state.attMap["roll:" + s.roll.toLowerCase()];
+      let attHtml = "";
+      if (attRow) {
+        const renderAttPart = (title, range) => {
+          const cols = [];
+          for (let c = range.start; c <= range.end; c++) {
+            const label = (state.attHeaders[c] || `M${c - range.start + 1}`).trim();
+            const val = (attRow[c] || "").trim();
+            if (val !== "" || label !== "") cols.push({ label, val });
+          }
+          return `
+            <div class="section-title"><span>${title}</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>${cols.map(x => `<th>${x.label}</th>`).join("")}</tr></thead>
+                <tbody><tr>${cols.map(x => `<td>${x.val || "—"}</td>`).join("")}</tr></tbody>
+              </table>
+            </div>
+          `;
+        };
+        attHtml = renderAttPart("Attendance — Sem 1", ATT_SEM1) + renderAttPart("Attendance — Sem 2", ATT_SEM2);
+      }
+
+      box.innerHTML = `
+        <div class="student-header">
+          <div>
+            <h2>${s.name}</h2>
+            <p>Roll No: <b>${s.roll || "—"}</b></p>
+          </div>
+          <div class="pill">Grand Total: ${Math.round(grandTotal * 100) / 100}</div>
+        </div>
+        ${sectionsHtml}
+        ${attHtml}
+      `;
+    }
+
+    function renderClassList() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase();
+      const tbody = document.getElementById("classListBody");
+      const rows = state.students.map((s, idx) => ({ s, idx })).filter(({ s }) =>
+        s.name.toLowerCase().includes(q) || s.roll.toLowerCase().includes(q)
+      );
+      tbody.innerHTML = rows.map(({ s, idx }) => {
+        const fa1 = numSum(s.row, 5, 13);
+        const fa2 = numSum(s.row, 14, 22);
+        const sa1 = numSum(s.row, 23, 31);
+        const fa3 = numSum(s.row, 39, 47);
+        const fa4 = numSum(s.row, 48, 56);
+        const sa2 = numSum(s.row, 57, 65);
+        const tot = [fa1, fa2, sa1, fa3, fa4, sa2].reduce((a, b) => a + (typeof b === "number" ? b : 0), 0);
+        return `
+          <tr class="clickable" onclick="document.getElementById('studentSelect').value=${idx}; renderSelectedStudent(); switchTab('card');">
+            <td>${s.roll || "—"}</td>
+            <td class="left"><b>${s.name}</b></td>
+            <td>${fa1 === "" ? "—" : fa1}</td>
+            <td>${fa2 === "" ? "—" : fa2}</td>
+            <td>${sa1 === "" ? "—" : sa1}</td>
+            <td>${fa3 === "" ? "—" : fa3}</td>
+            <td>${fa4 === "" ? "—" : fa4}</td>
+            <td>${sa2 === "" ? "—" : sa2}</td>
+            <td><b>${Math.round(tot * 100) / 100}</b></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Init
+    (function init() {
+      const cfg = loadConfig();
+      if (cfg.title) {
+        document.getElementById("schoolTitle").textContent = cfg.title;
+        document.getElementById("cfgTitle").value = cfg.title;
+      }
+      if (cfg.marksUrl) document.getElementById("cfgMarksUrl").value = cfg.marksUrl;
+      if (cfg.attUrl) document.getElementById("cfgAttUrl").value = cfg.attUrl;
+      syncAll();
+    })();
+  </script>
+</body>
+</html>
