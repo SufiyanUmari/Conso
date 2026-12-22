@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rahmania English School — Live Mark Sheet</title>
+  <title>Rahmania English School — Consolidate & Marks Card</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f3f5f8;
       --card: #ffffff;
       --primary: #1a4d2e;
       --primary-light: #e8f3ec;
       --accent: #d97706;
-      --text: #1f2937;
+      --text: #111827;
       --muted: #6b7280;
-      --border: #e5e7eb;
-      --radius: 12px;
+      --border: #d1d5db;
+      --radius: 10px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 72px;
+      padding-bottom: 74px;
     }
     .topbar {
       position: sticky;
@@ -29,52 +29,51 @@
       z-index: 50;
       background: var(--primary);
       color: #fff;
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
     }
-    .brand h1 { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .brand h1 { font-size: 14px; font-weight: 700; line-height: 1.2; }
     .brand small { font-size: 11px; opacity: 0.85; display: block; }
-    .top-actions { display: flex; gap: 6px; }
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+    button, select, input {
+      font-family: inherit;
+    }
     button {
       border: none;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      border-radius: 8px;
-      padding: 7px 11px;
-      transition: opacity 0.15s;
+      border-radius: 7px;
+      padding: 7px 10px;
     }
-    button:active { opacity: 0.8; }
-    .btn-light { background: rgba(255,255,255,0.18); color: #fff; }
+    .btn-light { background: rgba(255,255,255,0.2); color: #fff; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
 
-    .container { max-width: 900px; margin: 0 auto; padding: 12px; }
-    .card {
+    .container { max-width: 1100px; margin: 0 auto; padding: 10px; }
+    .panel {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      padding: 10px 12px;
+      margin-bottom: 10px;
       border: 1px solid var(--border);
     }
     .status-bar {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .badge {
-      display: inline-block;
       padding: 2px 8px;
       border-radius: 99px;
       font-size: 11px;
@@ -84,58 +83,102 @@
     }
     .badge.warn { background: #fef3c7; color: #92400e; }
 
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 8px;
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       align-items: center;
     }
-    input[type="text"], input[type="url"], select {
-      width: 100%;
-      padding: 9px 10px;
+    .toolbar select, .toolbar input[type="text"] {
+      padding: 6px 8px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: 7px;
+      font-size: 12px;
       background: #fff;
-      color: var(--text);
     }
-    .student-header {
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+    .mode-pills {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      gap: 4px;
+      background: #f3f4f6;
+      padding: 3px;
+      border-radius: 8px;
     }
-    .student-header h2 { font-size: 18px; color: var(--primary); }
-    .student-header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 6px 10px;
+    .mode-pill {
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 9px;
+      font-size: 11px;
       border-radius: 6px;
-      margin: 12px 0 6px;
+    }
+    .mode-pill.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Student Block Styles (Both Screen & Print) */
+    .student-block {
+      background: #fff;
+      border: 1.5px solid #1f2937;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .st-head {
+      background: var(--primary-light);
+      border-bottom: 1px solid #1f2937;
+      padding: 4px 8px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
     }
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 6px 7px;
+    .st-head .meta { font-size: 10px; font-weight: 600; color: #374151; }
+
+    table.cons {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+      line-height: 1.15;
+    }
+    table.cons th, table.cons td {
+      border: 1px solid #6b7280;
+      padding: 2px 3px;
       text-align: center;
       white-space: nowrap;
     }
-    th { background: #f9fafb; font-weight: 600; color: #374151; }
-    td.left, th.left { text-align: left; }
-    tr.clickable:hover { background: var(--primary-light); cursor: pointer; }
+    table.cons th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    table.cons td.row-lbl {
+      text-align: left;
+      font-weight: 700;
+      background: #f9fafb;
+      padding-left: 4px;
+    }
+    table.cons tr.sum-row td {
+      background: #eef6f0;
+      font-weight: 700;
+    }
+    table.cons tr.grand-row td {
+      background: #fef3c7;
+      font-weight: 800;
+    }
+    table.cons td.grade-cell {
+      font-weight: 700;
+      color: var(--primary);
+    }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    /* Grades-only Marks Card table slightly roomier & clearer for teachers */
+    table.cons.grades-only {
+      font-size: 10.5px;
+    }
+    table.cons.grades-only th, table.cons.grades-only td {
+      padding: 3px 4px;
+    }
 
     .bottom-nav {
       position: fixed;
@@ -146,7 +189,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px;
+      padding: 7px 4px;
       z-index: 50;
     }
     .nav-btn {
@@ -159,42 +202,60 @@
     }
     .nav-btn.active { background: var(--primary-light); color: var(--primary); }
     .hidden { display: none !important; }
-    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
-    .hint { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
-    .sum-box {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .pill {
-      background: #f3f4f6;
-      padding: 5px 10px;
-      border-radius: 8px;
+    label { display: block; font-size: 12px; font-weight: 600; margin: 9px 0 3px; }
+    input[type="url"], input[type="text"], textarea {
+      width: 100%;
+      padding: 8px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
       font-size: 12px;
-      font-weight: 600;
     }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
+    /* PRINT LAYOUT: 3 or 4 students per A4 page */
+    @page { size: A4 portrait; margin: 6mm; }
     @media print {
-      body { background: #fff; padding: 0; }
+      body { background: #fff; padding: 0; margin: 0; }
       .topbar, .bottom-nav, .no-print { display: none !important; }
-      .container { max-width: 100%; padding: 0; }
-      .card { border: none; box-shadow: none; padding: 0; }
-      .print-school { display: block !important; text-align: center; margin-bottom: 10px; }
+      .container { max-width: 100%; padding: 0; margin: 0; }
+      .student-block {
+        border: 1px solid #000;
+        border-radius: 0;
+        margin-bottom: 4mm;
+        overflow: visible;
+      }
+      .student-block.page-break {
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 0;
+      }
+      .print-per-4 table.cons { font-size: 7.4px; }
+      .print-per-4 table.cons th, .print-per-4 table.cons td { padding: 1.2px 2px; }
+      .print-per-4 .st-head { padding: 2px 5px; font-size: 9px; }
+
+      .print-per-3 table.cons { font-size: 8.6px; }
+      .print-per-3 table.cons th, .print-per-3 table.cons td { padding: 2px 2.5px; }
+      .print-per-3 .st-head { padding: 3px 6px; font-size: 10px; }
+
+      .print-per-4 table.cons.grades-only { font-size: 9.2px; }
+      .print-per-4 table.cons.grades-only th, .print-per-4 table.cons.grades-only td { padding: 2.5px 3px; }
+      .print-per-3 table.cons.grades-only { font-size: 10.5px; }
+      .print-per-3 table.cons.grades-only th, .print-per-3 table.cons.grades-only td { padding: 4px 4px; }
     }
-    .print-school { display: none; }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
+  <header class="topbar no-print">
     <div class="brand">
       <h1 id="schoolTitle">Rahmania English School</h1>
-      <small>Live Marks & Attendance Viewer (2026–27)</small>
+      <small>Live Consolidate & Grade Marks Card (2026–27)</small>
     </div>
     <div class="top-actions">
       <button class="btn-accent" onclick="syncAll()">↻ Sync</button>
-      <button class="btn-light" onclick="window.print()">Print</button>
+      <button class="btn-light" onclick="window.print()">🖨 Print All</button>
     </div>
   </header>
 
@@ -204,138 +265,173 @@
       <span id="lastSynced">Last updated: —</span>
     </div>
 
-    <!-- TAB 1: REPORT CARD -->
-    <section id="tab-card">
-      <div class="card no-print">
-        <div class="controls">
-          <select id="studentSelect" onchange="renderSelectedStudent()"></select>
-          <button class="btn-outline" onclick="stepStudent(-1)">◀</button>
-          <button class="btn-outline" onclick="stepStudent(1)">▶</button>
+    <!-- TAB 1: OUTPUT / PRINT VIEW -->
+    <section id="tab-output">
+      <div class="panel no-print">
+        <div class="toolbar" style="justify-content: space-between;">
+          <div class="mode-pills">
+            <button class="mode-pill active" id="mode-full" onclick="setViewMode('full')">Full Output (M | % | G)</button>
+            <button class="mode-pill" id="mode-grades" onclick="setViewMode('grades')">Marks Card (Grades Only)</button>
+          </div>
+          <div class="toolbar">
+            <select id="perPageSelect" onchange="renderOutput()">
+              <option value="4" selected>Print: 4 Students / Page</option>
+              <option value="3">Print: 3 Students / Page</option>
+              <option value="0">Continuous (No Page Break)</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Search roll/name..." oninput="renderOutput()" style="width:150px;" />
+          </div>
         </div>
       </div>
 
-      <div class="card" id="reportCardBox">
-        <div class="print-school">
-          <h2>RAHMANIA ENGLISH SCHOOL</h2>
-          <p>Student Consolidated Report Card — 2026–2027</p>
-        </div>
-        <div id="studentDetail"></div>
-      </div>
+      <div id="outputContainer" class="print-per-4"></div>
     </section>
 
-    <!-- TAB 2: CLASS LIST -->
-    <section id="tab-list" class="hidden">
-      <div class="card">
-        <input type="text" id="searchInput" placeholder="Roll No ya naam search karein..." oninput="renderClassList()" />
-      </div>
-      <div class="card table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Roll</th>
-              <th class="left">Student Name</th>
-              <th>FA-1</th>
-              <th>FA-2</th>
-              <th>SA-1</th>
-              <th>FA-3</th>
-              <th>FA-4</th>
-              <th>SA-2</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody id="classListBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 3: SETUP -->
-    <section id="tab-setup" class="hidden">
-      <div class="card">
-        <h3 style="color:var(--primary); font-size:15px;">Live Google Sheet CSV Setup</h3>
-        <p class="hint">
-          Google Sheet mein <b>File → Share → Publish to web</b> khol kar dono sheets ko <b>CSV</b> format mein publish karein aur links neeche paste karein. Links aapke phone mein save rahenge.
-        </p>
+    <!-- TAB 2: SETUP & GRADING SYSTEM -->
+    <section id="tab-setup" class="hidden no-print">
+      <div class="panel">
+        <h3 style="color:var(--primary); font-size:14px;">1. Google Sheet CSV Links</h3>
+        <p class="hint">Google Sheet mein <b>File → Share → Publish to web</b> se <b>Input Sheet 1</b> aur <b>Attendance sheet</b> ke CSV links paste karein.</p>
 
         <label>School / Class Title</label>
         <input type="text" id="cfgTitle" placeholder="Rahmania English School" />
 
-        <label>Input Sheet 1 — Published CSV Link</label>
+        <label>Input Sheet 1 — CSV Link</label>
         <input type="url" id="cfgMarksUrl" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" />
 
-        <label>Attendance sheet — Published CSV Link (Optional)</label>
+        <label>Attendance sheet — CSV Link (Optional)</label>
         <input type="url" id="cfgAttUrl" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" />
 
-        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
-          <button class="btn-primary" onclick="saveSettings()">Save & Sync Now</button>
-          <button class="btn-outline" onclick="clearSettings()">Reset Links</button>
+        <div class="grid-2">
+          <div>
+            <label>Core Subjects Count (default 6)</label>
+            <input type="text" id="cfgCoreCount" value="6" />
+          </div>
+          <div>
+            <label>Attendance Max Days (optional)</label>
+            <input type="text" id="cfgAttMax" placeholder="e.g. 200" />
+          </div>
         </div>
-        <p class="hint" id="setupMsg" style="margin-top:8px;"></p>
+      </div>
+
+      <div class="panel">
+        <h3 style="color:var(--primary); font-size:14px;">2. Grading System (RefSheet2.1 ke hisaab se)</h3>
+        <p class="hint">Har line mein <code>minPercent:Grade</code> likhein (highest se lowest). Default aapki 2nd Consolidate sheet ke pattern par hai.</p>
+        <label>Percentage → Grade Rules</label>
+        <textarea id="cfgGradeRules" rows="6" style="font-family:monospace; font-size:12px;">90:A+
+70:A
+50:B+
+30:B
+0:C</textarea>
+
+        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="saveSettings()">Save & Sync Live</button>
+          <button class="btn-outline" onclick="clearSettings()">Reset to Default</button>
+        </div>
+        <p class="hint" id="setupMsg" style="margin-top:6px;"></p>
       </div>
     </section>
   </main>
 
   <nav class="bottom-nav no-print">
-    <button class="nav-btn active" id="nav-card" onclick="switchTab('card')">📄 Report Card</button>
-    <button class="nav-btn" id="nav-list" onclick="switchTab('list')">📋 Class List</button>
-    <button class="nav-btn" id="nav-setup" onclick="switchTab('setup')">⚙ Links</button>
+    <button class="nav-btn active" id="nav-output" onclick="switchTab('output')">📄 Output & Print</button>
+    <button class="nav-btn" id="nav-setup" onclick="switchTab('setup')">⚙ Links & Grades</button>
   </nav>
 
   <script>
-    // Column indices matching "2nd Consolidate 2026 2027 v2" (0-based)
-    const SECTIONS = [
-      { key: "FA-1", start: 5, end: 13 },
-      { key: "FA-2", start: 14, end: 22 },
-      { key: "SA-1", start: 23, end: 31 },
-      { key: "Part B (Sem 1)", start: 32, end: 38, isText: true },
-      { key: "FA-3", start: 39, end: 47 },
-      { key: "FA-4", start: 48, end: 56 },
-      { key: "SA-2", start: 57, end: 65 },
-      { key: "Part B (Sem 2)", start: 66, end: 72, isText: true }
-    ];
-    const ATT_SEM1 = { start: 5, end: 11 };
-    const ATT_SEM2 = { start: 12, end: 18 };
+    const LS_KEY = "res_cons_live_v2";
+    const DEFAULT_RULES = "90:A+\n70:A\n50:B+\n30:B\n0:C";
 
-    let state = {
-      headers: [],
-      attHeaders: [],
-      students: [],
-      attMap: {}
+    // Column ranges from Input Sheet 1 (0-based): A=0, B=1(Roll), C=2(Name)
+    const RANGES = {
+      fa1: { start: 5, end: 13, max: 25, wt: 0.6 },
+      fa2: { start: 14, end: 22, max: 25, wt: 0.6 },
+      sa1: { start: 23, end: 31, max: 50, wt: 0.4 },
+      pb1: { start: 32, end: 38 },
+      fa3: { start: 39, end: 47, max: 25, wt: 0.6 },
+      fa4: { start: 48, end: 56, max: 25, wt: 0.6 },
+      sa2: { start: 57, end: 65, max: 50, wt: 0.4 },
+      pb2: { start: 66, end: 72 }
     };
 
-    const LS_KEY = "res_live_marksheet_cfg_v1";
+    let viewMode = "full"; // 'full' | 'grades'
+    let state = {
+      headers: [],
+      coreIdx: [], // column offsets (0..8) that have active subjects
+      pbLabels: [],
+      students: [],
+      attMap: {},
+      gradeRules: parseRules(DEFAULT_RULES),
+      coreCount: 6
+    };
+
+    function parseRules(txt) {
+      return (txt || DEFAULT_RULES)
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [p, g] = line.split(":");
+          return { min: parseFloat(p) || 0, grade: (g || "").trim() };
+        })
+        .sort((a, b) => b.min - a.min);
+    }
+
+    function pctToGrade(pct) {
+      if (pct === "" || pct === null || isNaN(pct)) return "—";
+      for (const r of state.gradeRules) {
+        if (pct >= r.min) return r.grade;
+      }
+      return "C";
+    }
 
     function loadConfig() {
-      try {
-        return JSON.parse(localStorage.getItem(LS_KEY) || "{}");
-      } catch { return {}; }
+      try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}"); }
+      catch { return {}; }
     }
 
     function saveSettings() {
       const cfg = {
         title: document.getElementById("cfgTitle").value.trim() || "Rahmania English School",
         marksUrl: document.getElementById("cfgMarksUrl").value.trim(),
-        attUrl: document.getElementById("cfgAttUrl").value.trim()
+        attUrl: document.getElementById("cfgAttUrl").value.trim(),
+        coreCount: parseInt(document.getElementById("cfgCoreCount").value, 10) || 6,
+        attMax: document.getElementById("cfgAttMax").value.trim(),
+        gradeRules: document.getElementById("cfgGradeRules").value.trim() || DEFAULT_RULES
       };
       localStorage.setItem(LS_KEY, JSON.stringify(cfg));
+      state.gradeRules = parseRules(cfg.gradeRules);
+      state.coreCount = cfg.coreCount;
       document.getElementById("schoolTitle").textContent = cfg.title;
-      document.getElementById("setupMsg").textContent = "Saved! Ab live data fetch ho raha hai...";
+      document.getElementById("setupMsg").textContent = "Settings save ho gayi. Live sync ho raha hai...";
       syncAll();
-      switchTab("card");
+      switchTab("output");
     }
 
     function clearSettings() {
       localStorage.removeItem(LS_KEY);
       document.getElementById("cfgMarksUrl").value = "";
       document.getElementById("cfgAttUrl").value = "";
+      document.getElementById("cfgGradeRules").value = DEFAULT_RULES;
+      document.getElementById("cfgCoreCount").value = "6";
+      state.gradeRules = parseRules(DEFAULT_RULES);
+      state.coreCount = 6;
       loadDemo();
-      document.getElementById("setupMsg").textContent = "Links clear kar diye gaye. Demo mode active hai.";
+      document.getElementById("setupMsg").textContent = "Reset ho gaya. Demo mode active hai.";
     }
 
     function switchTab(tab) {
-      ["card", "list", "setup"].forEach(t => {
+      ["output", "setup"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("nav-" + t).classList.toggle("active", t === tab);
       });
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById("mode-full").classList.toggle("active", mode === "full");
+      document.getElementById("mode-grades").classList.toggle("active", mode === "grades");
+      renderOutput();
     }
 
     function parseCSV(text) {
@@ -345,14 +441,14 @@
         const c = text[i], next = text[i + 1];
         if (inQuotes) {
           if (c === '"' && next === '"') { val += '"'; i++; }
-          else if (c === '"') { inQuotes = false; }
-          else { val += c; }
+          else if (c === '"') inQuotes = false;
+          else val += c;
         } else {
-          if (c === '"') { inQuotes = true; }
+          if (c === '"') inQuotes = true;
           else if (c === ',') { row.push(val.trim()); val = ""; }
           else if (c === '\r' && next === '\n') { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
           else if (c === '\n' || c === '\r') { row.push(val.trim()); rows.push(row); row = []; val = ""; }
-          else { val += c; }
+          else val += c;
         }
       }
       if (val.length || row.length) { row.push(val.trim()); rows.push(row); }
@@ -360,78 +456,79 @@
     }
 
     function withCacheBuster(url) {
-      const sep = url.includes("?") ? "&" : "?";
-      return `${url}${sep}_t=${Date.now()}`;
+      return `${url}${url.includes("?") ? "&" : "?"}_t=${Date.now()}`;
     }
 
     function findHeaderRow(rows) {
       for (let i = 0; i < Math.min(6, rows.length); i++) {
-        const rowStr = rows[i].join(" ").toLowerCase();
-        if (rowStr.includes("english") || rowStr.includes("math") || rowStr.includes("kannada") || rowStr.includes("urdu") || rowStr.includes("hindi")) {
-          return i;
-        }
+        const s = rows[i].join(" ").toLowerCase();
+        if (s.includes("english") || s.includes("math") || s.includes("kannada") || s.includes("urdu") || s.includes("hindi")) return i;
       }
       return Math.min(1, rows.length - 1);
     }
 
-    function numSum(row, start, end) {
-      let sum = 0, hasNum = false;
-      for (let i = start; i <= end; i++) {
-        const v = parseFloat(row[i]);
-        if (!isNaN(v)) { sum += v; hasNum = true; }
-      }
-      return hasNum ? Math.round(sum * 100) / 100 : "";
+    function keyNorm(roll, name) {
+      return `${(roll || "").trim().toLowerCase()}|${(name || "").trim().toLowerCase()}`;
     }
 
-    function keyNorm(roll, name) {
-      return `${(roll || "").toString().trim().toLowerCase()}|${(name || "").toString().trim().toLowerCase()}`;
+    function round1(n) { return Math.round(n * 10) / 10; }
+    function toNum(v) {
+      const n = parseFloat(v);
+      return isNaN(n) ? null : n;
     }
 
     async function syncAll() {
       const cfg = loadConfig();
       const badge = document.getElementById("statusBadge");
-      if (!cfg.marksUrl) {
-        loadDemo();
-        return;
-      }
+      if (!cfg.marksUrl) { loadDemo(); return; }
       badge.textContent = "Syncing...";
       badge.className = "badge warn";
 
       try {
-        const marksRes = await fetch(withCacheBuster(cfg.marksUrl));
-        if (!marksRes.ok) throw new Error("Marks CSV fetch failed");
-        const marksRows = parseCSV(await marksRes.text());
-
-        const hIdx = findHeaderRow(marksRows);
-        state.headers = marksRows[hIdx] || [];
+        const res = await fetch(withCacheBuster(cfg.marksUrl));
+        if (!res.ok) throw new Error("Marks fetch error");
+        const rows = parseCSV(await res.text());
+        const hIdx = findHeaderRow(rows);
+        state.headers = rows[hIdx] || [];
         state.students = [];
 
-        for (let r = hIdx + 1; r < marksRows.length; r++) {
-          const row = marksRows[r];
+        for (let r = hIdx + 1; r < rows.length; r++) {
+          const row = rows[r];
           const roll = (row[1] || "").trim();
           const name = (row[2] || "").trim();
           if (!name || name.toLowerCase() === "names") continue;
           state.students.push({ roll, name, row });
         }
 
+        // Detect active subject columns inside FA-1 (5..13)
+        const maxCore = state.coreCount || 6;
+        state.coreIdx = [];
+        for (let off = 0; off < 9; off++) {
+          const lbl = (state.headers[5 + off] || "").trim();
+          if (lbl && state.coreIdx.length < maxCore) state.coreIdx.push(off);
+        }
+        if (state.coreIdx.length === 0) state.coreIdx = [0,1,2,3,4,5];
+
+        state.pbLabels = [];
+        for (let c = RANGES.pb1.start; c <= RANGES.pb1.end; c++) {
+          state.pbLabels.push((state.headers[c] || `PB${c - RANGES.pb1.start + 1}`).trim());
+        }
+
+        // Optional Attendance CSV
         state.attMap = {};
-        state.attHeaders = [];
         if (cfg.attUrl) {
-          const attRes = await fetch(withCacheBuster(cfg.attUrl));
-          if (attRes.ok) {
-            const attRows = parseCSV(await attRes.text());
-            const ahIdx = Math.min(1, attRows.length - 1);
-            state.attHeaders = attRows[ahIdx] || [];
-            for (let r = ahIdx + 1; r < attRows.length; r++) {
-              const row = attRows[r];
+          const aRes = await fetch(withCacheBuster(cfg.attUrl));
+          if (aRes.ok) {
+            const aRows = parseCSV(await aRes.text());
+            for (let r = 2; r < aRows.length; r++) {
+              const row = aRows[r];
               const roll = (row[1] || "").trim();
               const name = (row[2] || "").trim();
-              if (name) {
-                state.attMap[keyNorm(roll, name)] = row;
-                if (!state.attMap["roll:" + roll.toLowerCase()]) {
-                  state.attMap["roll:" + roll.toLowerCase()] = row;
-                }
-              }
+              if (!name) continue;
+              let s1 = 0, s2 = 0;
+              for (let c = 5; c <= 11; c++) { const n = toNum(row[c]); if (n !== null) s1 += n; }
+              for (let c = 12; c <= 18; c++) { const n = toNum(row[c]); if (n !== null) s2 += n; }
+              state.attMap[keyNorm(roll, name)] = { s1, s2, total: s1 + s2 };
             }
           }
         }
@@ -440,161 +537,202 @@
         badge.className = "badge";
         document.getElementById("lastSynced").textContent =
           "Updated: " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-        populateSelect();
-        renderSelectedStudent();
-        renderClassList();
-      } catch (err) {
+        renderOutput();
+      } catch (e) {
         badge.textContent = "Sync Error — CSV link check karein";
         badge.className = "badge warn";
-        console.error(err);
+        console.error(e);
       }
     }
 
     function loadDemo() {
-      state.headers = [];
-      for (let i = 0; i < 73; i++) state.headers.push("");
-      const subjs = ["Eng", "Kan", "Hin", "Math", "EVS", "Comp", "Urdu", "GK", "Art"];
-      SECTIONS.forEach(s => {
-        for (let c = s.start; c <= s.end; c++) {
-          state.headers[c] = s.isText ? `Item ${c - s.start + 1}` : (subjs[c - s.start] || `Sub ${c - s.start + 1}`);
-        }
-      });
-      state.attHeaders = ["", "Roll", "Name", "", "", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "Total", "%", "Rem"];
-      const r1 = new Array(73).fill("");
-      r1[1] = "1"; r1[2] = "Sample Student (Demo)";
-      [5,6,7,8,9,10,11].forEach((c, i) => r1[c] = 18 + (i % 3));
-      [23,24,25,26,27,28,29].forEach((c, i) => r1[c] = 44 + (i % 6));
-      r1[32] = "A"; r1[33] = "A+";
-      state.students = [{ roll: "1", name: "Sample Student (Demo)", row: r1 }];
-      const att1 = new Array(19).fill("");
-      att1[5] = "20"; att1[6] = "22"; att1[7] = "19"; att1[8] = "21";
-      state.attMap = { [keyNorm("1", "Sample Student (Demo)")]: att1 };
+      state.headers = new Array(73).fill("");
+      const subjs = ["ENGLISH", "KANNADA", "HINDI", "MATHS", "E.V.S", "URDU"];
+      [5,14,23,39,48,57].forEach(base => subjs.forEach((s, i) => state.headers[base + i] = s));
+      state.pbLabels = ["E.S", "O.S", "SCS", "F A", "C.S", "ATD", "VAL"];
+      state.coreIdx = [0,1,2,3,4,5];
 
-      document.getElementById("statusBadge").textContent = "Demo Mode — CSV links add karein";
+      const makeRow = (roll, name, shift) => {
+        const r = new Array(73).fill("");
+        r[1] = roll; r[2] = name;
+        [22,12,11,24,19,13].forEach((m, i) => r[5 + i] = Math.min(25, m + shift));
+        [17,16,15,23,17,11].forEach((m, i) => r[14 + i] = Math.min(25, m + shift));
+        [34,30,42,41,42,31].forEach((m, i) => r[23 + i] = Math.min(50, m + shift));
+        ["A","A","A","A","A","B","A"].forEach((g, i) => r[32 + i] = g);
+        [18,17,17,20,19,15].forEach((m, i) => r[39 + i] = Math.min(25, m + shift));
+        [18,17,20,19,22,16].forEach((m, i) => r[48 + i] = Math.min(25, m + shift));
+        [39,34,43,33,38,34].forEach((m, i) => r[57 + i] = Math.min(50, m + shift));
+        ["A","A","A","A","A","A","A"].forEach((g, i) => r[66 + i] = g);
+        return { roll, name, row: r };
+      };
+
+      state.students = [
+        makeRow("1", "Aaliya Firdose (Demo)", 0),
+        makeRow("2", "Abdul Ashhad (Demo)", 1),
+        makeRow("3", "Abdul Haseeb (Demo)", 2),
+        makeRow("4", "Abdul Rahman (Demo)", 0)
+      ];
+      state.attMap = {
+        [keyNorm("1", "Aaliya Firdose (Demo)")]: { s1: 66, s2: 98, total: 164 },
+        [keyNorm("2", "Abdul Ashhad (Demo)")]: { s1: 93, s2: 112, total: 205 }
+      };
+      document.getElementById("statusBadge").textContent = "Demo Mode — ⚙ Links mein CSV URL paste karein";
       document.getElementById("statusBadge").className = "badge warn";
-      populateSelect();
-      renderSelectedStudent();
-      renderClassList();
+      renderOutput();
     }
 
-    function populateSelect() {
-      const sel = document.getElementById("studentSelect");
-      const prev = sel.value;
-      sel.innerHTML = state.students.map((s, idx) =>
-        `<option value="${idx}">${s.roll ? s.roll + ". " : ""}${s.name}</option>`
-      ).join("");
-      if (prev && state.students[prev]) sel.value = prev;
+    function calcExam(row, range) {
+      const vals = state.coreIdx.map(off => toNum(row[range.start + off]));
+      let rawSum = 0, cnt = 0;
+      const cells = vals.map(m => {
+        if (m === null) return { m: "—", w: "—", g: "—" };
+        rawSum += m; cnt++;
+        const w = round1(m * range.wt);
+        const pct = (m / range.max) * 100;
+        return { m, w, g: pctToGrade(pct) };
+      });
+      const maxTotal = state.coreIdx.length * range.max;
+      const tPct = cnt ? round1((rawSum / maxTotal) * 100) : null;
+      return { cells, rawSum: cnt ? rawSum : "—", tPct: tPct !== null ? tPct : "—", tGrade: tPct !== null ? pctToGrade(tPct) : "—" };
     }
 
-    function stepStudent(delta) {
-      const sel = document.getElementById("studentSelect");
-      const next = Math.max(0, Math.min(state.students.length - 1, Number(sel.value) + delta));
-      sel.value = next;
-      renderSelectedStudent();
+    function combineExams(exams, rawMaxPerSubj) {
+      let grandRaw = 0, grandCnt = 0;
+      const cells = state.coreIdx.map((_, i) => {
+        let mSum = 0, wSum = 0, hasAny = false;
+        exams.forEach(ex => {
+          const c = ex.cells[i];
+          if (typeof c.m === "number") { mSum += c.m; wSum += c.w; hasAny = true; }
+        });
+        if (!hasAny) return { m: "—", w: "—", g: "—" };
+        grandRaw += mSum; grandCnt++;
+        const pct = (mSum / rawMaxPerSubj) * 100;
+        return { m: round1(mSum), w: round1(wSum), g: pctToGrade(pct) };
+      });
+      const maxTotal = state.coreIdx.length * rawMaxPerSubj;
+      const tPct = grandCnt ? round1((grandRaw / maxTotal) * 100) : null;
+      return { cells, rawSum: grandCnt ? round1(grandRaw) : "—", tPct: tPct !== null ? tPct : "—", tGrade: tPct !== null ? pctToGrade(tPct) : "—" };
     }
 
-    function renderSelectedStudent() {
-      const idx = Number(document.getElementById("studentSelect").value) || 0;
-      const s = state.students[idx];
-      const box = document.getElementById("studentDetail");
-      if (!s) { box.innerHTML = "<p>Koi student data nahi mila.</p>"; return; }
+    function renderStudentBlock(s, addBreak) {
+      const fa1 = calcExam(s.row, RANGES.fa1);
+      const fa2 = calcExam(s.row, RANGES.fa2);
+      const sa1 = calcExam(s.row, RANGES.sa1);
+      const s1Tot = combineExams([fa1, fa2, sa1], 100);
 
-      let grandTotal = 0;
-      let sectionsHtml = "";
-      SECTIONS.forEach(sec => {
-        const cols = [];
-        for (let c = sec.start; c <= sec.end; c++) {
-          const val = (s.row[c] ?? "").toString().trim();
-          const label = (state.headers[c] || `C${c + 1}`).toString().trim();
-          if (val !== "" || label !== "") cols.push({ label, val });
-        }
-        const total = sec.isText ? "" : numSum(s.row, sec.start, sec.end);
-        if (!sec.isText && typeof total === "number") grandTotal += total;
-        const anyVal = cols.some(x => x.val !== "");
-        if (!anyVal && sec.isText) return;
+      const fa3 = calcExam(s.row, RANGES.fa3);
+      const fa4 = calcExam(s.row, RANGES.fa4);
+      const sa2 = calcExam(s.row, RANGES.sa2);
+      const s2Tot = combineExams([fa3, fa4, sa2], 100);
+      const grand = combineExams([s1Tot, s2Tot], 200);
 
-        sectionsHtml += `
-          <div class="section-title">
-            <span>${sec.key}</span>
-            <span>${total !== "" ? "Total: " + total : ""}</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr>${cols.map(x => `<th>${x.label}</th>`).join("")}</tr></thead>
-              <tbody><tr>${cols.map(x => `<td>${x.val || "—"}</td>`).join("")}</tr></tbody>
+      const subjNames = state.coreIdx.map(off => (state.headers[5 + off] || `SUB${off + 1}`).trim());
+      const att = state.attMap[keyNorm(s.roll, s.name)];
+      const attText = att ? `Att: Sem1 ${att.s1} | Sem2 ${att.s2} | Total ${att.total}` : "";
+
+      const examRows = [
+        ["FA-1", fa1, ""],
+        ["FA-2", fa2, ""],
+        ["SA-1", sa1, ""],
+        ["Total S1", s1Tot, "sum-row"],
+        ["FA-3", fa3, ""],
+        ["FA-4", fa4, ""],
+        ["SA-2", sa2, ""],
+        ["Total S2", s2Tot, "sum-row"],
+        ["Grand Total", grand, "grand-row"]
+      ];
+
+      if (viewMode === "grades") {
+        // Clean GRADE-ONLY Marks Card layout for teachers
+        const body = examRows.map(([lbl, data, cls]) => `
+          <tr class="${cls}">
+            <td class="row-lbl">${lbl}</td>
+            ${data.cells.map(c => `<td class="grade-cell">${c.g}</td>`).join("")}
+            <td class="grade-cell">${data.tGrade}</td>
+          </tr>
+        `).join("");
+
+        const pb1 = state.pbLabels.map((l, i) => `${l}: <b>${s.row[RANGES.pb1.start + i] || "—"}</b>`).join(" &nbsp;|&nbsp; ");
+        const pb2 = state.pbLabels.map((l, i) => `${l}: <b>${s.row[RANGES.pb2.start + i] || "—"}</b>`).join(" &nbsp;|&nbsp; ");
+
+        return `
+          <div class="student-block ${addBreak ? "page-break" : ""}">
+            <div class="st-head">
+              <span>${s.roll || ""}. ${s.name}</span>
+              <span class="meta">MARKS CARD (GRADES) ${attText ? " • " + attText : ""}</span>
+            </div>
+            <table class="cons grades-only">
+              <thead>
+                <tr>
+                  <th>Exam</th>
+                  ${subjNames.map(n => `<th>${n}</th>`).join("")}
+                  <th>Overall</th>
+                </tr>
+              </thead>
+              <tbody>${body}</tbody>
             </table>
+            <div style="font-size:9px; padding:3px 6px; border-top:1px solid #9ca3af; background:#fafafa;">
+              <b>Part B Sem 1:</b> ${pb1} &nbsp;&nbsp;•&nbsp;&nbsp; <b>Sem 2:</b> ${pb2}
+            </div>
           </div>
         `;
-      });
-
-      const attRow = state.attMap[keyNorm(s.roll, s.name)] || state.attMap["roll:" + s.roll.toLowerCase()];
-      let attHtml = "";
-      if (attRow) {
-        const renderAttPart = (title, range) => {
-          const cols = [];
-          for (let c = range.start; c <= range.end; c++) {
-            const label = (state.attHeaders[c] || `M${c - range.start + 1}`).trim();
-            const val = (attRow[c] || "").trim();
-            if (val !== "" || label !== "") cols.push({ label, val });
-          }
-          return `
-            <div class="section-title"><span>${title}</span></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr>${cols.map(x => `<th>${x.label}</th>`).join("")}</tr></thead>
-                <tbody><tr>${cols.map(x => `<td>${x.val || "—"}</td>`).join("")}</tr></tbody>
-              </table>
-            </div>
-          `;
-        };
-        attHtml = renderAttPart("Attendance — Sem 1", ATT_SEM1) + renderAttPart("Attendance — Sem 2", ATT_SEM2);
       }
 
-      box.innerHTML = `
-        <div class="student-header">
-          <div>
-            <h2>${s.name}</h2>
-            <p>Roll No: <b>${s.roll || "—"}</b></p>
+      // FULL CONSOLIDATE OUTPUT (M | % | G)
+      const body = examRows.map(([lbl, data, cls]) => `
+        <tr class="${cls}">
+          <td class="row-lbl">${lbl}</td>
+          ${data.cells.map(c => `<td>${c.m}</td><td>${c.w}</td><td class="grade-cell">${c.g}</td>`).join("")}
+          <td>${data.rawSum}</td><td>${data.tPct}</td><td class="grade-cell">${data.tGrade}</td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="student-block ${addBreak ? "page-break" : ""}">
+          <div class="st-head">
+            <span>${s.roll || ""}. ${s.name}</span>
+            <span class="meta">${attText}</span>
           </div>
-          <div class="pill">Grand Total: ${Math.round(grandTotal * 100) / 100}</div>
+          <table class="cons">
+            <thead>
+              <tr>
+                <th rowspan="2">Exam</th>
+                ${subjNames.map(n => `<th colspan="3">${n}</th>`).join("")}
+                <th colspan="3">TOTAL</th>
+              </tr>
+              <tr>
+                ${subjNames.map(() => `<th>M</th><th>%</th><th>G</th>`).join("")}
+                <th>M</th><th>%</th><th>G</th>
+              </tr>
+            </thead>
+            <tbody>${body}</tbody>
+          </table>
         </div>
-        ${sectionsHtml}
-        ${attHtml}
       `;
     }
 
-    function renderClassList() {
+    function renderOutput() {
       const q = (document.getElementById("searchInput").value || "").toLowerCase();
-      const tbody = document.getElementById("classListBody");
-      const rows = state.students.map((s, idx) => ({ s, idx })).filter(({ s }) =>
+      const perPage = parseInt(document.getElementById("perPageSelect").value, 10) || 0;
+      const container = document.getElementById("outputContainer");
+
+      container.className = perPage === 3 ? "print-per-3" : (perPage === 4 ? "print-per-4" : "");
+
+      const filtered = state.students.filter(s =>
         s.name.toLowerCase().includes(q) || s.roll.toLowerCase().includes(q)
       );
-      tbody.innerHTML = rows.map(({ s, idx }) => {
-        const fa1 = numSum(s.row, 5, 13);
-        const fa2 = numSum(s.row, 14, 22);
-        const sa1 = numSum(s.row, 23, 31);
-        const fa3 = numSum(s.row, 39, 47);
-        const fa4 = numSum(s.row, 48, 56);
-        const sa2 = numSum(s.row, 57, 65);
-        const tot = [fa1, fa2, sa1, fa3, fa4, sa2].reduce((a, b) => a + (typeof b === "number" ? b : 0), 0);
-        return `
-          <tr class="clickable" onclick="document.getElementById('studentSelect').value=${idx}; renderSelectedStudent(); switchTab('card');">
-            <td>${s.roll || "—"}</td>
-            <td class="left"><b>${s.name}</b></td>
-            <td>${fa1 === "" ? "—" : fa1}</td>
-            <td>${fa2 === "" ? "—" : fa2}</td>
-            <td>${sa1 === "" ? "—" : sa1}</td>
-            <td>${fa3 === "" ? "—" : fa3}</td>
-            <td>${fa4 === "" ? "—" : fa4}</td>
-            <td>${sa2 === "" ? "—" : sa2}</td>
-            <td><b>${Math.round(tot * 100) / 100}</b></td>
-          </tr>
-        `;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="panel">Koi student data nahi mila.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((s, idx) => {
+        const addBreak = perPage > 0 && ((idx + 1) % perPage === 0) && (idx !== filtered.length - 1);
+        return renderStudentBlock(s, addBreak);
       }).join("");
     }
 
-    // Init
     (function init() {
       const cfg = loadConfig();
       if (cfg.title) {
@@ -603,6 +741,14 @@
       }
       if (cfg.marksUrl) document.getElementById("cfgMarksUrl").value = cfg.marksUrl;
       if (cfg.attUrl) document.getElementById("cfgAttUrl").value = cfg.attUrl;
+      if (cfg.coreCount) {
+        document.getElementById("cfgCoreCount").value = cfg.coreCount;
+        state.coreCount = cfg.coreCount;
+      }
+      if (cfg.gradeRules) {
+        document.getElementById("cfgGradeRules").value = cfg.gradeRules;
+        state.gradeRules = parseRules(cfg.gradeRules);
+      }
       syncAll();
     })();
   </script>
